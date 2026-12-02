@@ -2,7 +2,7 @@
 layout: post
 title: The More Disciplined, The Stronger
 date: 2026-12-01 21:00:00
-description: Unlocking the underlying logic of self-discipline: Forge it into a muscle that grows stronger with use.
+description: "Unlocking the underlying logic of self-discipline: Forge it into a muscle that grows stronger with use."
 tags: [Self-discipline, Mindset, English]
 categories: [Daily Record]
 toc:
