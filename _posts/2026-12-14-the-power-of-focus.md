@@ -1,6 +1,6 @@
 ---
 layout: post
-title: The Power of Focus: The Science of Habit Formation
+title: "The Power of Focus: The Science of Habit Formation"
 date: 2026-12-14 21:00:00
 description: "Unlocking the secret to lasting habits: precise planning and the art of doing one thing at a time."
 tags: [Habit, Focus, Mindset, English]
