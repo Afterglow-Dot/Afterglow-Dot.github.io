@@ -44,18 +44,6 @@
       icon: fa-solid fa-feather-pointed
       desc: 基于 VitePress 的现代风格个人博客
       color: blue
-    - name: 3D 实验室（已停更）
-      url: https://afterglow-dot.github.io/3D/
-      icon: fa-solid fa-cube
-      desc: 已停止维护（2026-12-16）—— 3D 可视化练习和探索
-      color: cyan
-      dot: true
-    - name: Hydejack 主题博客（已停更）
-      url: https://afterglow-dot.github.io/Hydejack/
-      icon: fa-solid fa-layer-group
-      desc: 已停止维护（2026-12-16）—— 基于 Hydejack 主题的博客
-      color: purple
-      dot: true
     - name: GitHub
       url: https://github.com/Afterglow-Dot
       icon: fa-brands fa-github
