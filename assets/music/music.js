@@ -467,14 +467,21 @@
     var loader = document.querySelector(".afterglow-loader");
     var reduceMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!loader || reduceMotion) {
+    var loaderStyle = loader ? window.getComputedStyle(loader) : null;
+    if (
+      !loader ||
+      reduceMotion ||
+      (loaderStyle && (loaderStyle.display === "none" || loaderStyle.visibility === "hidden"))
+    ) {
       play(true);
       return;
     }
     var started = false;
+    var timer = 0;
     function start() {
       if (started) return;
       started = true;
+      clearTimeout(timer);
       loader.removeEventListener("animationend", onEnd);
       play(true);
     }
@@ -484,7 +491,7 @@
     }
     loader.addEventListener("animationend", onEnd);
     /* animationend 没触发时兜底（加载动画约 2 秒） */
-    setTimeout(start, 2600);
+    timer = setTimeout(start, 2600);
   }
 
   render();
