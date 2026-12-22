@@ -1,11 +1,11 @@
 {% comment %}
-  进入站点时的加载动画：双开门 + 双旋转方块
+  进入首页时的加载动画：双开门 + 双旋转方块
   参考 hexo-theme-butterfly 的 fullpage-loading（preloader.source: 1）
   ---------------------------------------------------------------------------
-  · 由 _includes/header.liquid 在页面最顶部引入，因此每个页面都能在首屏
-    绘制前显示遮罩；通过 sessionStorage 保证同一标签页会话只播放一次。
+  · 由 _includes/header.liquid 仅在首页顶部引入，因此进入首页时会在首屏
+    绘制前显示遮罩；不使用 sessionStorage，每次进入首页都会播放。
   · 动画总时长约 2 秒：1.5 秒展示 + 0.5 秒双开门退场，全程由纯 CSS 完成，
-    JS 只负责会话标记，不参与计时；prefers-reduced-motion 时直接跳过动画。
+    prefers-reduced-motion 时直接跳过动画。
   · 调整时长改下面的 --afterglow-hold / --afterglow-exit 即可。
   · 样式内联在此文件，避免加载动画出现前先闪一下未样式化的遮罩。
 {% endcomment %}
@@ -25,10 +25,6 @@
     pointer-events: auto;
     visibility: visible;
     animation: afterglow-loader-done 0.01s linear calc(var(--afterglow-hold) + var(--afterglow-exit)) forwards;
-  }
-
-  html.afterglow-loader-seen .afterglow-loader {
-    display: none !important;
   }
 
   .afterglow-loader__door {
@@ -207,19 +203,6 @@
     }
   }
 </style>
-<script>
-  (function () {
-    try {
-      if (window.sessionStorage.getItem('afterglow-loader-seen') === '1') {
-        document.documentElement.classList.add('afterglow-loader-seen');
-      } else {
-        window.sessionStorage.setItem('afterglow-loader-seen', '1');
-      }
-    } catch (error) {
-      /* sessionStorage 不可用（如隐私模式）时照常播放动画 */
-    }
-  })();
-</script>
 <div class="afterglow-loader" aria-hidden="true">
   <div class="afterglow-loader__door afterglow-loader__door--left"></div>
   <div class="afterglow-loader__door afterglow-loader__door--right"></div>
