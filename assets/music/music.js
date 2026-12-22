@@ -460,9 +460,36 @@
     }
   }
 
+  /* 首页加载动画结束后再尝试自动播放；其他页面没有加载动画，立即尝试。
+     注意：浏览器是否放行带声音的自动播放由浏览器策略决定，
+     被拦截时仍会回退到「首次点击页面后播放」。 */
+  function startAfterLoader() {
+    var loader = document.querySelector(".afterglow-loader");
+    var reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!loader || reduceMotion) {
+      play(true);
+      return;
+    }
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      loader.removeEventListener("animationend", onEnd);
+      play(true);
+    }
+    function onEnd(event) {
+      if (event.target !== loader) return;
+      start();
+    }
+    loader.addEventListener("animationend", onEnd);
+    /* animationend 没触发时兜底（加载动画约 2 秒） */
+    setTimeout(start, 2600);
+  }
+
   render();
   if (wanted) {
-    play(true);
+    startAfterLoader();
   } else {
     setState("paused");
   }
