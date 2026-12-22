@@ -1,0 +1,238 @@
+{% comment %}
+  进入首页时的加载动画：双开门 + 双旋转方块
+  参考 hexo-theme-butterfly 的 fullpage-loading（preloader.source: 1）
+  ---------------------------------------------------------------------------
+  · 由 _includes/header.liquid 仅在首页顶部引入，因此进入首页时会在首屏
+    绘制前显示遮罩；通过 sessionStorage 保证同一标签页会话只播放一次。
+  · 动画总时长约 2 秒：1.5 秒展示 + 0.5 秒双开门退场，全程由纯 CSS 完成，
+    prefers-reduced-motion 时直接跳过动画。
+  · 调整时长改下面的 --afterglow-hold / --afterglow-exit 即可。
+  · 样式内联在此文件，避免加载动画出现前先闪一下未样式化的遮罩。
+{% endcomment %}
+<script>
+  (function () {
+    try {
+      if (window.sessionStorage.getItem('afterglow-loader-seen') === '1') {
+        document.documentElement.classList.add('afterglow-loader-seen');
+      } else {
+        window.sessionStorage.setItem('afterglow-loader-seen', '1');
+      }
+    } catch (error) {
+      /* sessionStorage 不可用（如隐私模式）时照常播放动画 */
+    }
+  })();
+</script>
+<style>
+  .afterglow-loader {
+    --afterglow-hold: 1.5s;
+    --afterglow-exit: 0.5s;
+    --ag-bg: #f7f3ee;
+    --ag-text: #2b2522;
+    --ag-muted: rgba(43, 37, 34, 0.55);
+    --ag-warm: #ffab91;
+    --ag-cool: #3fe3d0;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow: hidden;
+    pointer-events: auto;
+    visibility: visible;
+    animation: afterglow-loader-done 0.01s linear calc(var(--afterglow-hold) + var(--afterglow-exit)) forwards;
+  }
+
+  html.afterglow-loader-seen .afterglow-loader {
+    display: none !important;
+  }
+
+  .afterglow-loader__door {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--ag-bg);
+    will-change: transform;
+  }
+
+  .afterglow-loader__door--left {
+    left: 0;
+    animation: afterglow-door-left var(--afterglow-exit) cubic-bezier(0.65, 0, 0.35, 1) var(--afterglow-hold) forwards;
+  }
+
+  .afterglow-loader__door--right {
+    right: 0;
+    animation: afterglow-door-right var(--afterglow-exit) cubic-bezier(0.65, 0, 0.35, 1) var(--afterglow-hold) forwards;
+  }
+
+  .afterglow-loader__spinner {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: afterglow-spinner-out 0.2s ease var(--afterglow-hold) forwards;
+  }
+
+  .afterglow-loader__square {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 115px;
+    height: 115px;
+    margin: auto;
+    padding: 3px;
+    background: var(--ag-warm);
+    will-change: transform;
+    animation: afterglow-clockwise 3s ease-in-out 0s 1 both;
+  }
+
+  .afterglow-loader__square--cool {
+    background: var(--ag-cool);
+    transform: rotate(45deg);
+    animation-name: afterglow-counterclockwise;
+  }
+
+  .afterglow-loader__core {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--ag-bg);
+  }
+
+  .afterglow-loader__brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0 0.6rem;
+    font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .afterglow-loader__name {
+    margin: 0;
+    padding-left: 0.18em;
+    font-size: 0.94rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    color: var(--ag-text);
+  }
+
+  .afterglow-loader__sub {
+    margin: 0;
+    padding-left: 0.22em;
+    font-size: 0.54rem;
+    line-height: 1.2;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ag-muted);
+  }
+
+  @keyframes afterglow-door-left {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes afterglow-door-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes afterglow-spinner-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  @keyframes afterglow-loader-done {
+    to {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  @keyframes afterglow-clockwise {
+    0% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(90deg);
+    }
+    50% {
+      transform: rotate(180deg);
+    }
+    75% {
+      transform: rotate(270deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes afterglow-counterclockwise {
+    0% {
+      transform: rotate(45deg);
+    }
+    25% {
+      transform: rotate(-45deg);
+    }
+    50% {
+      transform: rotate(-135deg);
+    }
+    75% {
+      transform: rotate(-225deg);
+    }
+    100% {
+      transform: rotate(-315deg);
+    }
+  }
+
+  html[data-theme="dark"] .afterglow-loader,
+  html.dark .afterglow-loader {
+    --ag-bg: #0d0b14;
+    --ag-text: #f3ede7;
+    --ag-muted: rgba(243, 237, 231, 0.58);
+    --ag-warm: #ffb08a;
+    --ag-cool: #5ff3e2;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]):not([data-theme="dark"]) .afterglow-loader {
+      --ag-bg: #0d0b14;
+      --ag-text: #f3ede7;
+      --ag-muted: rgba(243, 237, 231, 0.58);
+      --ag-warm: #ffb08a;
+      --ag-cool: #5ff3e2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .afterglow-loader {
+      display: none !important;
+    }
+  }
+</style>
+<div class="afterglow-loader" aria-hidden="true">
+  <div class="afterglow-loader__door afterglow-loader__door--left"></div>
+  <div class="afterglow-loader__door afterglow-loader__door--right"></div>
+  <div class="afterglow-loader__spinner">
+    <div class="afterglow-loader__square afterglow-loader__square--warm">
+      <span class="afterglow-loader__core"></span>
+    </div>
+    <div class="afterglow-loader__square afterglow-loader__square--cool">
+      <span class="afterglow-loader__core"></span>
+    </div>
+    <div class="afterglow-loader__brand">
+      <span class="afterglow-loader__name">Afterglow</span>
+      <span class="afterglow-loader__sub">Dajie's Blog</span>
+    </div>
+  </div>
+</div>
