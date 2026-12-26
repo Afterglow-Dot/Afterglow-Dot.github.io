@@ -39,7 +39,7 @@
 - title: 友链
   icon: fa-solid fa-link
   items:
-    - name: Afterglow Journal
+    - name: 技术博客
       url: https://afterglow-dot.github.io/afterglow-journal/
       icon: fa-solid fa-feather-pointed
       desc: 基于 VitePress 的现代风格个人博客
