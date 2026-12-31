@@ -9,3 +9,9 @@ email: 2026170686@mail.hfut.edu.cn
 github_username: Afterglow-Dot
 
 rss_icon: true     # 是否显示 RSS 订阅图标
+
+# 技术博客（自定义条目：必须提供 logo + title + url）
+custom_blog:
+  logo: fa-solid fa-feather-pointed
+  title: 技术博客
+  url: https://afterglow-dot.github.io/afterglow-journal/
