@@ -13,8 +13,8 @@ github: https://github.com/Afterglow-Dot/Afterglow-Dot.github.io
 
 ## 我负责的部分
 
-- 使用 al-folio 主题组织站点结构与页面：About、News、Blog、CV、Projects、Publications、Links。
-- 定制站点外观与交互：全站背景音乐播放器、Links 导航页（时钟、标签页切换、动态背景等）以及自定义样式与脚本。
+- 使用 al-folio 主题组织站点结构与页面：About、News、Blog、CV、Projects、Publications。
+- 定制站点外观与交互：全站背景音乐播放器以及自定义样式与脚本。
 - 配置站内搜索、邮件地址保护、RSS 订阅与论文文献检索等站点功能。
 - 通过 GitHub Actions 配置自动构建与部署流程，推送到 `main` 分支后自动发布到 GitHub Pages。
 

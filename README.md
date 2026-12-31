@@ -15,16 +15,14 @@ The site records my study, research, and life during graduate school, and also s
 | Directory / File     | Purpose                                                            |
 | :------------------- | :----------------------------------------------------------------- |
 | `_config.yml`        | Global config: title, author, URL, plugins                         |
-| `_data/`             | Data files: socials, CV, sites, venues                             |
-| `_includes/`         | Custom includes: header, scripts, links page, music                |
-| `_pages/`            | Static pages: About, News, Blog, CV, Projects, Publications, Links |
+| `_data/`             | Data files: socials, CV, venues                                    |
+| `_includes/`         | Custom includes: header, scripts, music                            |
+| `_pages/`            | Static pages: About, News, Blog, CV, Projects, Publications        |
 | `_news/`             | Homepage news                                                      |
 | `_posts/`            | Blog posts                                                         |
 | `_projects/`         | Project showcase                                                   |
 | `_bibliography/`     | BibTeX file for publications                                       |
 | `assets/`            | Images, fonts, audio, and other static assets                      |
-| `assets/css/`        | Styles for the links page                                          |
-| `assets/js/`         | Scripts for the links page                                         |
 | `.github/workflows/` | GitHub Actions build and deployment                                |
 
 ---
